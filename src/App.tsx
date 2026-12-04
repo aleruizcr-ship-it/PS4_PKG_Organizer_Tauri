@@ -30,6 +30,7 @@ import {
 
 import {
   AppSettings,
+  CAT_ORDER,
   DuplicateGroup,
   ErrorLogRecord,
   GameGroup,
@@ -282,11 +283,15 @@ export function App() {
     } else if (sortBy === "date") {
       list = [...list].sort((a, b) => b.last_analyzed.localeCompare(a.last_analyzed));
     } else {
-      list = [...list].sort((a, b) =>
-        (a.commercial_name || a.current_filename).localeCompare(
-          b.commercial_name || b.current_filename
-        )
-      );
+      list = [...list].sort((a, b) => {
+        const nameA = a.associated_game || a.commercial_name || a.game_title || a.current_filename;
+        const nameB = b.associated_game || b.commercial_name || b.game_title || b.current_filename;
+        const cmp = nameA.localeCompare(nameB);
+        if (cmp !== 0) return cmp;
+        const catDiff = (CAT_ORDER[a.category] ?? 99) - (CAT_ORDER[b.category] ?? 99);
+        if (catDiff !== 0) return catDiff;
+        return a.current_filename.localeCompare(b.current_filename);
+      });
     }
     return list;
   }, [packages, search, nav, sortBy]);

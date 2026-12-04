@@ -252,6 +252,24 @@ pub fn generate_rename_proposals(packages: &[PackageRecord], rename_order: &str)
         });
     }
 
+    proposals.sort_by(|a, b| {
+        let rank = |cat: &str| -> u8 {
+            match cat {
+                "BASE" => 0,
+                "UPDATE" => 1,
+                "DLC" => 2,
+                "MOD" => 3,
+                "PORT" => 4,
+                _ => 9,
+            }
+        };
+        a.identification_summary
+            .to_lowercase()
+            .cmp(&b.identification_summary.to_lowercase())
+            .then_with(|| rank(&a.category).cmp(&rank(&b.category)))
+            .then_with(|| a.original_filename.to_lowercase().cmp(&b.original_filename.to_lowercase()))
+    });
+
     proposals
 }
 

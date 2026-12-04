@@ -153,7 +153,7 @@ export const ALL_CATEGORIES = [
   "DESCONOCIDO",
 ];
 
-const CAT_ORDER: Record<string, number> = {
+export const CAT_ORDER: Record<string, number> = {
   BASE: 0,
   UPDATE: 1,
   DLC: 2,
@@ -248,7 +248,11 @@ export function groupPackagesByGame(packages: PackageRecord[], sortBy: string): 
 
   const groups: GameGroup[] = [];
   for (const [key, list] of map.entries()) {
-    list.sort((a, b) => (CAT_ORDER[a.category] ?? 99) - (CAT_ORDER[b.category] ?? 99));
+    list.sort((a, b) => {
+      const catDiff = (CAT_ORDER[a.category] ?? 99) - (CAT_ORDER[b.category] ?? 99);
+      if (catDiff !== 0) return catDiff;
+      return a.current_filename.localeCompare(b.current_filename);
+    });
     const info = meta.get(key)!;
     const coverPkg = list.find((p) => p.cover_path);
     const fwPkg = list.find((p) => p.min_firmware);
