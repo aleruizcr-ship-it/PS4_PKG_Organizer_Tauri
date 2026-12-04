@@ -6,6 +6,19 @@ Aplicación de escritorio moderna para Windows 10 y Windows 11 construida con **
 
 ---
 
+## Capturas de pantalla
+
+### Biblioteca visual estilo PS5
+![Biblioteca PS5](docs/screenshots/library-grid.png)
+
+### Panel deslizable de juego, orden GoldHEN y Verificador de DLCs faltantes
+![Verificador de DLCs faltantes](docs/screenshots/game-drawer-dlc.png)
+
+### Temas PlayStation en vivo y formato de renombrado
+![Configuración y temas](docs/screenshots/settings-themes.png)
+
+---
+
 ## Características principales
 
 - **Análisis binario nativo en Rust:** lee encabezados PS4 (`0x7FCNT`), tabla de entradas, `param.sfo` (`0x00PSF`), firmware mínimo (`SYSTEM_VER`) y extrae carátulas (`icon0.png`) sin cargar archivos completos en memoria.
